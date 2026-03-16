@@ -1,0 +1,217 @@
+/* ── PanelEditor.css — overlay for editing individual panels ── */
+
+.panel-editor__overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(8px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: fadeIn 0.25s ease-out;
+}
+
+.panel-editor {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 28px;
+    width: 90%;
+    max-width: 420px;
+    position: relative;
+    animation: slideUp 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.panel-editor__close {
+    position: absolute;
+    top: 12px;
+    right: 16px;
+    background: none;
+    border: none;
+    color: var(--text-secondary);
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.panel-editor__close:hover {
+    color: var(--text-primary);
+}
+
+.panel-editor__title {
+    font-family: var(--font-display);
+    font-size: 1.4rem;
+    color: var(--accent-primary);
+    margin-bottom: 16px;
+}
+
+/* ── Caption editing ── */
+
+.panel-editor__caption-section {
+    margin-bottom: 20px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+}
+
+.panel-editor__caption-text {
+    color: var(--text-secondary);
+    font-family: var(--font-comic);
+    font-size: 0.95rem;
+    cursor: pointer;
+    padding: 8px;
+    border-radius: 6px;
+    transition: background 0.2s;
+}
+
+.panel-editor__caption-text:hover {
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.panel-editor__edit-hint {
+    margin-left: 8px;
+    opacity: 0.4;
+    font-size: 0.85rem;
+}
+
+.panel-editor__caption-edit {
+    display: flex;
+    gap: 8px;
+}
+
+.panel-editor__caption-input {
+    flex: 1;
+    background: var(--bg-primary);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    color: var(--text-primary);
+    padding: 8px 12px;
+    font-family: var(--font-comic);
+    font-size: 0.9rem;
+}
+
+/* ── Action buttons ── */
+
+.panel-editor__actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.panel-editor__btn {
+    background: var(--bg-primary);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--text-primary);
+    padding: 12px 16px;
+    font-family: var(--font-ui);
+    font-size: 0.9rem;
+    cursor: pointer;
+    text-align: left;
+    transition: all 0.2s;
+}
+
+.panel-editor__btn:hover {
+    border-color: var(--accent-primary);
+    background: rgba(var(--accent-primary-rgb, 255, 107, 53), 0.08);
+}
+
+.panel-editor__btn--small {
+    padding: 6px 14px;
+    font-size: 0.8rem;
+}
+
+.panel-editor__btn--ghost {
+    background: transparent;
+    border-color: transparent;
+    opacity: 0.7;
+}
+
+.panel-editor__btn--ghost:hover {
+    opacity: 1;
+}
+
+/* ── Refine input ── */
+
+.panel-editor__refine {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.panel-editor__refine-input {
+    background: var(--bg-primary);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--text-primary);
+    padding: 12px 16px;
+    font-family: var(--font-ui);
+    font-size: 0.9rem;
+}
+
+.panel-editor__refine-input:focus {
+    border-color: var(--accent-primary);
+    outline: none;
+}
+
+.panel-editor__refine-input::placeholder {
+    color: var(--text-muted);
+}
+
+.panel-editor__refine-actions {
+    display: flex;
+    gap: 8px;
+}
+
+/* ── Camera angle grid ── */
+
+.panel-editor__cameras {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+}
+
+.panel-editor__camera-btn {
+    background: var(--bg-primary);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--text-primary);
+    padding: 12px;
+    font-family: var(--font-ui);
+    font-size: 0.8rem;
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.2s;
+}
+
+.panel-editor__camera-btn:hover {
+    border-color: var(--accent-primary);
+    transform: translateY(-1px);
+}
+
+.panel-editor__camera-icon {
+    display: block;
+    font-size: 1.4rem;
+    margin-bottom: 4px;
+}
+
+/* ── Loading ── */
+
+.panel-editor__loading {
+    text-align: center;
+    padding: 24px 0;
+    color: var(--text-secondary);
+    font-family: var(--font-ui);
+    font-size: 0.85rem;
+}
+
+.panel-editor__loading-bar {
+    height: 3px;
+    background: linear-gradient(90deg,
+            transparent,
+            var(--accent-primary),
+            transparent);
+    border-radius: 2px;
+    margin-bottom: 12px;
+    animation: shimmer 1.5s ease-in-out infinite;
+}

@@ -1,0 +1,163 @@
+/* ComicPage.css — dynamic panel grid */
+
+.comic-page {
+    display: grid;
+    gap: var(--space-1);
+    padding: var(--space-6);
+    background: var(--panel-gutter);
+    max-width: 1100px;
+    margin: 0 auto;
+    animation: fadeIn 0.4s ease;
+}
+
+/* Dynamic grid layout based on panel count */
+.comic-page--4 {
+    grid-template-columns: 2fr 1fr;
+    grid-template-rows: auto auto;
+}
+
+.comic-page--4 .comic-panel:nth-child(1) {
+    grid-row: 1 / 2;
+    grid-column: 1 / 2;
+    min-height: 320px;
+}
+
+.comic-page--4 .comic-panel:nth-child(2) {
+    grid-row: 1 / 2;
+    grid-column: 2 / 3;
+    min-height: 320px;
+}
+
+.comic-page--4 .comic-panel:nth-child(3) {
+    min-height: 260px;
+}
+
+.comic-page--4 .comic-panel:nth-child(4) {
+    min-height: 260px;
+}
+
+/* 5 panels */
+.comic-page--5 {
+    grid-template-columns: 2fr 1fr;
+    grid-template-rows: auto auto auto;
+}
+
+.comic-page--5 .comic-panel:nth-child(1) {
+    grid-column: 1 / -1;
+    min-height: 300px;
+}
+
+.comic-page--5 .comic-panel:nth-child(4) {
+    grid-column: 1 / -1;
+    min-height: 200px;
+}
+
+/* 6 panels */
+.comic-page--6 {
+    grid-template-columns: 2fr 1fr;
+    grid-template-rows: auto auto auto;
+}
+
+.comic-page--6 .comic-panel:nth-child(1) {
+    grid-column: 1 / 2;
+    grid-row: 1 / 2;
+    min-height: 300px;
+}
+
+.comic-page--6 .comic-panel:nth-child(2) {
+    min-height: 300px;
+}
+
+/* Stagger panel entrance animations */
+.comic-page .comic-panel:nth-child(1) {
+    animation-delay: 0ms;
+}
+
+.comic-page .comic-panel:nth-child(2) {
+    animation-delay: 120ms;
+}
+
+.comic-page .comic-panel:nth-child(3) {
+    animation-delay: 240ms;
+}
+
+.comic-page .comic-panel:nth-child(4) {
+    animation-delay: 360ms;
+}
+
+.comic-page .comic-panel:nth-child(5) {
+    animation-delay: 480ms;
+}
+
+.comic-page .comic-panel:nth-child(6) {
+    animation-delay: 600ms;
+}
+
+/* Page title */
+.comic-page__title {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: var(--space-4) 0;
+}
+
+/* Empty state */
+.comic-canvas__empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 50vh;
+    text-align: center;
+    gap: var(--space-5);
+    padding: var(--space-16);
+    background: radial-gradient(circle at center, rgba(30, 30, 45, 0.4) 0%, transparent 70%);
+    border: 1px dashed rgba(255, 255, 255, 0.1);
+    border-radius: 24px;
+    margin: var(--space-6) auto;
+    max-width: 800px;
+}
+
+.comic-canvas__empty-title {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: 2.2rem;
+    color: var(--text-bright);
+    letter-spacing: -0.02em;
+    background: linear-gradient(135deg, #fff 0%, #a8a8ff 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.comic-canvas__empty-desc {
+    color: var(--text-secondary);
+    font-size: 1.05rem;
+    max-width: 480px;
+    line-height: 1.6;
+}
+
+/* Loading progress */
+.comic-page__progress {
+    grid-column: 1 / -1;
+    text-align: center;
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    padding: var(--space-3);
+}
+
+/* Mobile */
+@media (max-width: 767px) {
+    .comic-page {
+        grid-template-columns: 1fr 1fr;
+        padding: var(--space-3);
+        margin-bottom: 280px;
+        /* space for bottom drawer */
+    }
+
+    .comic-page--4 .comic-panel:nth-child(1),
+    .comic-page--5 .comic-panel:nth-child(1),
+    .comic-page--6 .comic-panel:nth-child(1) {
+        grid-column: 1 / -1;
+        min-height: 220px;
+    }
+}

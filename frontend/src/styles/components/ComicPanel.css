@@ -1,0 +1,93 @@
+/* ComicPanel.css */
+
+.comic-panel {
+    position: relative;
+    border: 2.5px solid var(--panel-frame);
+    border-radius: 2px;
+    overflow: hidden;
+    box-shadow: var(--panel-shadow);
+    animation: panelReveal 0.5s var(--ease-cinematic) both;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    background: var(--bg-raised);
+}
+
+.comic-panel:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 30px rgba(0, 0, 0, 0.7);
+    border-color: hsl(0, 0%, 15%);
+}
+
+.comic-panel__image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.comic-panel__caption {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: var(--space-3) var(--space-4);
+    background: linear-gradient(transparent, rgba(0, 0, 0, 0.85));
+    color: var(--text-bright);
+    font-family: 'Comic Neue', cursive;
+    font-weight: 700;
+    font-size: 0.85rem;
+    line-height: 1.3;
+}
+
+.comic-panel__dialogue {
+    position: absolute;
+    top: var(--space-3);
+    left: var(--space-3);
+    max-width: 65%;
+    background: white;
+    color: #111;
+    padding: var(--space-2) var(--space-3);
+    border-radius: 12px 12px 12px 2px;
+    font-family: 'Comic Neue', cursive;
+    font-weight: 700;
+    font-size: 0.8rem;
+    line-height: 1.3;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+.comic-panel__number {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    background: var(--accent-indigo);
+    color: var(--text-bright);
+    width: 24px;
+    height: 24px;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Outfit', sans-serif;
+    font-weight: 700;
+    font-size: 0.75rem;
+    opacity: 0.7;
+}
+
+/* Skeleton loading state */
+.comic-panel--skeleton {
+    background: linear-gradient(90deg,
+            var(--bg-raised) 25%,
+            var(--bg-elevated) 50%,
+            var(--bg-raised) 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.5s ease-in-out infinite;
+    border-color: var(--border-subtle);
+}
+
+.comic-panel--skeleton::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}

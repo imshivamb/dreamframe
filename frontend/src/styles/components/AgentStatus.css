@@ -1,0 +1,89 @@
+/* ── AgentStatus.css — real-time agent activity indicator ── */
+
+.agent-status {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 18px;
+    margin-bottom: 16px;
+    animation: fadeIn 0.3s ease-out;
+}
+
+.agent-status__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.agent-status__phase {
+    font-family: var(--font-display);
+    font-size: 0.95rem;
+    color: var(--accent-primary);
+}
+
+.agent-status__agent {
+    font-family: var(--font-ui);
+    font-size: 0.7rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+}
+
+.agent-status__bar {
+    height: 3px;
+    background: var(--bg-primary);
+    border-radius: 2px;
+    overflow: hidden;
+    margin-bottom: 8px;
+}
+
+.agent-status__bar-fill {
+    height: 100%;
+    width: 40%;
+    background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary, #a855f7));
+    border-radius: 2px;
+    animation: agentProgress 2s ease-in-out infinite;
+}
+
+@keyframes agentProgress {
+    0% {
+        transform: translateX(-100%);
+    }
+
+    50% {
+        transform: translateX(150%);
+    }
+
+    100% {
+        transform: translateX(-100%);
+    }
+}
+
+.agent-status__message {
+    font-family: var(--font-ui);
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    margin: 0;
+}
+
+/* Phase-specific colors */
+.agent-status--planning .agent-status__bar-fill {
+    background: linear-gradient(90deg, #3b82f6, #8b5cf6);
+}
+
+.agent-status--generating .agent-status__bar-fill {
+    background: linear-gradient(90deg, #f59e0b, #ef4444);
+}
+
+.agent-status--narrating .agent-status__bar-fill {
+    background: linear-gradient(90deg, #10b981, #06b6d4);
+}
+
+.agent-status--error {
+    border-color: #ef4444;
+}
+
+.agent-status--error .agent-status__phase {
+    color: #ef4444;
+}
