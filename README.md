@@ -1,6 +1,6 @@
-# DreamFrame — Your Stories, Illustrated
+# DreamFrame — Your Stories, Fully Illustrated
 
-> AI-powered graphic novel creator for the **Gemini Live Agent Challenge** (Creative Storyteller Category)
+> The AI-powered graphic novel studio in your browser. Transform your raw ideas, voice, or photos into stunning, cohesive graphic novels instantly using an army of AI agents. (Built for the **Gemini Live Agent Challenge**)
 
 DreamFrame transforms your story ideas into stunning graphic novel pages. Describe your narrative via text or voice, pick an art style, and watch panels generate in real-time — powered by Gemini's native interleaved text + image output.
 
@@ -9,7 +9,7 @@ DreamFrame transforms your story ideas into stunning graphic novel pages. Descri
 ## ✨ What It Does
 
 1. **You describe a story** — type, speak via voice narration, or upload a photo to start.
-2. **Choose an art style** — Manga, Noir, Watercolor, Western Comic, Pop Art, or Fantasy.
+2. **Choose an art style** — Manga, Noir, Watercolor, Western, Pop Art, or Fantasy.
 3. **Hit "Create Story"** — The Director Agent coordinates a team of specialized AI agents.
 4. **Experience it live** — Panels, captions, and ambient audio stream in progressively via SSE.
 5. **Interactive reading** — Refine panels, branch the story, or read in Cinematic Mode.
@@ -34,7 +34,6 @@ graph TD
     end
     
     DirectorAgent -.->|SSE Stream (Panels, Audio, Status)| Frontend
-    DirectorAgent -->|Save Document| DB[(Firestore)]
 ```
 
 **Data flow:** User prompt/image/voice → FastAPI Director Agent → Sub-Agents → Gemini APIs → SSE stream (interleaved JSON text + base64 images + PCM audio) → React renders panels and plays audio progressively.
@@ -48,58 +47,10 @@ graph TD
 | **Frontend** | Vite + React 18 + TypeScript |
 | **Styling** | Vanilla CSS with design tokens (no Tailwind) |
 | **Voice** | Web Speech API (browser-native) |
-| **Backend** | Python 3.12 + FastAPI + SSE |
+| **Backend** | Python 3.12 + FastAPI + Async Generators |
 | **AI** | Google GenAI SDK (`google-genai`) |
-| **Model** | `gemini-2.0-flash-preview-image-generation` |
-| **Database** | Google Cloud Firestore |
-| **Hosting** | Google Cloud Run |
-| **Deploy** | Docker + automated `deploy.sh` |
-
----
-
-## 📁 Project Structure
-
-```
-dreamframe/
-├── backend/
-│   ├── main.py              # FastAPI app + SSE endpoints
-│   ├── gemini_service.py    # Gemini interleaved output integration
-│   ├── prompts.py           # Style presets + prompt engineering
-│   ├── models.py            # Pydantic request/response schemas
-│   ├── firestore_service.py # Story persistence (Firestore)
-│   ├── requirements.txt     # Python dependencies
-│   ├── Dockerfile           # Cloud Run container
-│   └── .env.example         # Environment variable template
-├── frontend/
-│   ├── index.html           # Entry point + Google Fonts
-│   ├── package.json         # Node dependencies
-│   ├── vite.config.ts       # Vite + API proxy config
-│   ├── tsconfig.json        # TypeScript config
-│   └── src/
-│       ├── main.tsx          # React entry
-│       ├── App.tsx           # Root layout
-│       ├── types.ts          # Shared TypeScript types
-│       ├── components/
-│       │   ├── Header.tsx        # App branding
-│       │   ├── StoryInput.tsx    # Sidebar: text, voice, style, generate
-│       │   ├── StyleSelector.tsx # Art style card picker
-│       │   ├── ComicPanel.tsx    # Single panel with typewriter captions
-│       │   └── ComicPage.tsx     # Dynamic grid layout
-│       ├── hooks/
-│       │   └── useStoryStream.ts # SSE stream state management
-│       ├── services/
-│       │   └── api.ts            # Backend API client
-│       └── styles/
-│           ├── index.css         # Design system tokens + reset
-│           ├── animations.css    # All @keyframes
-│           └── components/       # One CSS file per component
-├── docs/
-│   ├── implementation_plan.md
-│   ├── design_system.md
-│   └── task.md
-├── deploy.sh                # Automated Cloud Run deployment
-└── .gitignore
-```
+| **Image Model** | `gemini-2.0-flash-preview-image-generation` |
+| **Voice Model** | `gemini-2.0-flash-exp` (Realtime Audio) |
 
 ---
 
@@ -109,7 +60,6 @@ dreamframe/
 - **Node.js** 18+ and **npm**
 - **Python** 3.12+
 - A **Google AI API key** ([get one here](https://aistudio.google.com/apikey))
-- (Optional) **Google Cloud** project for Firestore + Cloud Run deployment
 
 ### 1. Clone the repo
 ```bash
@@ -141,39 +91,22 @@ npm run dev
 
 ### 5. Use the app
 - Open `http://localhost:5173` in your browser
-- Type a story prompt (or use the 🎤 voice input)
+- Type a story prompt, upload a starting photo, or use the 🎤 Voice Narrate input tab.
 - Select an art style
-- Click **"Create Story"**
+- Click **"Create Story"** or **"Generate Now"**
 - Watch panels stream in!
-
----
-
-## ☁️ Deploy to Google Cloud
-
-```bash
-# One command deployment:
-./deploy.sh YOUR_GCP_PROJECT_ID us-central1
-
-# Then set your API key:
-gcloud run services update dreamframe-api \
-  --region=us-central1 \
-  --set-env-vars=GOOGLE_API_KEY=your-key
-```
-
-The `deploy.sh` script handles: Artifact Registry repo creation, Docker build + push, and Cloud Run deployment.
 
 ---
 
 ## 🎨 Design Philosophy
 
-DreamFrame follows a strict design system documented in `docs/design_system.md`:
+DreamFrame follows a strict internal design system to ensure a premium, cinematic feel:
 
-- **"Cinematic Dark Studio"** theme — dark, atmospheric, panels pop like spotlights
-- **4 depth layers** of background colors for visual hierarchy
-- **Strictly 2 accent colors** (indigo + coral) + gold for premium moments
-- **4-font typography** hierarchy: Playfair Display, Bangers, Comic Neue, Inter
-- **Cinematic animations** — no bounce/elastic, subtle scale, 120ms stagger
-- **Anti-AI-generic** patterns — no neon gradients, no uniform corners, no glassmorphism everywhere
+- **"Cinematic Dark Studio"** theme — dark, atmospheric, panels pop like spotlights.
+- **Dynamic layout** — clean, multi-pane UI that adapts beautifully to different storytelling phases.
+- **Glassmorphism touches** — blurred backdrops for hovering UI elements without overwhelming the content.
+- **4-font typography** hierarchy: Playfair Display, Bangers, Comic Neue, and the sleek geometric sans-serif **Outfit**.
+- **Cinematic animations** — subtle opacity scaling and native smooth scrolling.
 
 ---
 
